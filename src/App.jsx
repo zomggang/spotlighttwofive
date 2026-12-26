@@ -1,19 +1,28 @@
 import React, { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import Quiz from "./components/Quiz";
 import people from "./data/people";
+import spotlight2026 from "./data/spotlight2026";
 
 export default function App() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const selectedYear = Number(searchParams.get("year")) === 2026 ? 2026 : 2025;
   const [genre, setGenre] = useState(null);
   const [viewedIds, setViewedIds] = useState(new Set());
   const [isAdmin, setIsAdmin] = useState(false);
   const [isJapanese, setIsJapanese] = useState(false);
 
   // Japanese 모드에서는 only 속성이 있는 항목 제외
+  const yearPeople = useMemo(
+    () => (selectedYear === 2026
+      ? spotlight2026
+      : people.filter((p) => (p.year ?? 2025) === 2025)),
+    [selectedYear]
+  );
   const availablePeople = useMemo(
-    () => (isJapanese ? people.filter((p) => !p.only) : people),
-    [isJapanese]
+    () => (isJapanese ? yearPeople.filter((p) => !p.only) : yearPeople),
+    [isJapanese, yearPeople]
   );
 
   // 고유한 장르 목록 생성
@@ -37,7 +46,7 @@ export default function App() {
   return (
     <div className="app">
       <header>
-        <h1>연말 퀴즈 · 인물</h1>
+        <h1>{selectedYear}년 연말 퀴즈 · 인물</h1>
         <p>사진을 보고 장르별로 확인해보세요.</p>
         <div style={{ display: "flex", gap: 8, justifyContent: "center", marginTop: 8, flexWrap: "wrap" }}>
           <button className="home-back-button" onClick={() => navigate("/")}>

@@ -127,6 +127,12 @@ footer{margin-top:12px;text-align:center;color:#999;font-size:11px}
 .landing-cta--kanji{background:linear-gradient(135deg,#a779ff,#7654d8)}
 .landing-menu{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 .landing--centered{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh}
+.year-select{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.year-button{border:0;border-radius:18px;padding:24px 30px;color:#fff;font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(255,107,157,.2);transition:transform .18s,box-shadow .18s}
+.year-button:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(255,107,157,.3)}
+.year-button--2025{background:linear-gradient(135deg,#ff9fbd,#ff6b9d)}
+.year-button--2026{background:linear-gradient(135deg,#a779ff,#7654d8)}
+.year-switch-button{display:block;margin:20px auto 0;border:0;background:transparent;color:#888;text-decoration:underline;cursor:pointer;font-family:inherit}
 .kanji-quiz{display:flex;flex-direction:column;gap:14px}
 .kanji-card{background:linear-gradient(145deg,#fff7fb,#fff);border:1px solid #ffe0ed;border-radius:18px;padding:28px 20px;text-align:center;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 .kanji-year{font-size:28px;font-weight:800;color:var(--accent)}

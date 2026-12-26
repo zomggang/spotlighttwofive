@@ -377,6 +377,7 @@ const people = [
     id: "p51",
     name: "올해 빛낸 인물 · 나",
     genre: "featured",
+    year: 2026,
     photo: thisYearImg,
   }
 ];
