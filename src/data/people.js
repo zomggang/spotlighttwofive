@@ -6,6 +6,7 @@
 import boriImg from "./bori.jpg";
 import meImg from "./me.png";
 import komedaLogo from "./komeda_logo.png";
+import thisYearImg from "./you-2026.png";
 const people = [
   {
     id: "p1",
@@ -371,6 +372,12 @@ const people = [
     genre: "etc",
     photo:
       "https://img.wkorea.com/w/2025/07/style_68819b88f28d1-1920x1080.jpg",
+  },
+  {
+    id: "p51",
+    name: "올해 빛낸 인물 · 나",
+    genre: "featured",
+    photo: thisYearImg,
   }
 ];
 
