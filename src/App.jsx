@@ -37,7 +37,7 @@ export default function App() {
   return (
     <div className="app">
       <header>
-        <h1>2025년을 빛낸 인물 퀴즈</h1>
+        <h1>연말 퀴즈 · 인물</h1>
         <p>사진을 보고 장르별로 확인해보세요.</p>
         <div style={{ display: "flex", gap: 8, justifyContent: "center", marginTop: 8, flexWrap: "wrap" }}>
           <button className="home-back-button" onClick={() => navigate("/")}>

@@ -25,8 +25,9 @@ export default function LyricsQuiz({ songs, onBack }) {
   const timerRef = useRef(null);
 
   const song = songs[songIndex];
-  const isFinished = revealedCount >= song.lines.length;
-  const lang = getLangFromGerne(song.gerne);
+  const hasLyrics = Array.isArray(song.lines) && song.lines.length > 0;
+  const isFinished = !hasLyrics || revealedCount >= song.lines.length;
+  const lang = getLangFromGerne(song.genre || song.gerne);
 
   // 2초마다 한 줄씩 자동으로 표시 (일시정지 중에는 멈춤)
   useEffect(() => {
@@ -170,10 +171,11 @@ export default function LyricsQuiz({ songs, onBack }) {
       ) : (
         <div className="lyrics-card">
           <div className="lyrics-header">
-            <div className="lyrics-artist">{song.gerne}</div>
+            {song.featured && <div className="lyrics-featured">추천 하이라이트</div>}
+            <div className="lyrics-artist">{song.genre || song.gerne}</div>
           </div>
 
-          <div className="lyrics-lines">
+          {hasLyrics ? <div className="lyrics-lines">
             {song.lines.map((line, i) => {
               if (i >= revealedCount) return null;
               const isCurrent = i === revealedCount - 1;
@@ -190,7 +192,12 @@ export default function LyricsQuiz({ songs, onBack }) {
             {revealedCount === 0 && (
               <div className="lyrics-hint">잠시 후 가사가 자동으로 표시됩니다...</div>
             )}
-          </div>
+          </div> : (
+            <div className="lyrics-pending">
+              <strong>가사 데이터 준비 중</strong>
+              <p>곡 정보는 추가했어요. 가사 원문을 넣으면 한 줄씩 하이라이트 공개할 수 있어요.</p>
+            </div>
+          )}
 
           <div className="button-group" style={{ marginTop: 16 }}>
             <button

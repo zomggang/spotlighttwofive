@@ -100,6 +100,7 @@ footer{margin-top:12px;text-align:center;color:#999;font-size:11px}
 .lyrics-quiz{display:flex;flex-direction:column;gap:12px}
 .lyrics-card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 16px rgba(0,0,0,0.08)}
 .lyrics-header{text-align:center;margin-bottom:20px;padding-bottom:16px;border-bottom:2px solid #f0e0f0}
+.lyrics-featured{display:inline-block;background:#fff0f6;color:#ff4081;border:1px solid #ffb3d1;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;margin-bottom:8px}
 .lyrics-title{font-size:22px;font-weight:800;color:#333}
 .lyrics-artist{font-size:14px;color:#999;margin-top:4px}
 .lyrics-lines{min-height:120px;display:flex;flex-direction:column;gap:10px;padding:8px 0}
@@ -107,6 +108,9 @@ footer{margin-top:12px;text-align:center;color:#999;font-size:11px}
 .lyrics-line--current{background:linear-gradient(135deg,#ff6b9d,#ff4081);color:#fff;box-shadow:0 4px 14px rgba(255,107,157,0.35);transform:scale(1.02)}
 .lyrics-line--past{background:#f8f0f5;color:#888;font-size:14px}
 .lyrics-hint{color:#bbb;font-size:14px;text-align:center;padding:24px 0}
+.lyrics-pending{min-height:120px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#777;padding:24px}
+.lyrics-pending strong{font-size:18px;color:#ff4081}
+.lyrics-pending p{font-size:13px;margin:8px 0 0}
 .confirm-box{background:#fff;border-radius:20px;padding:40px 32px;text-align:center;box-shadow:0 8px 32px rgba(255,107,157,0.18);max-width:340px;width:100%}
 .confirm-title{font-size:22px;font-weight:800;color:#333;line-height:1.5;margin:0}
 .lyrics-answer-screen{background:#111;border-radius:16px;padding:48px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
@@ -120,5 +124,28 @@ footer{margin-top:12px;text-align:center;color:#999;font-size:11px}
 .landing-cta:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(255,107,157,0.28)}
 .landing-cta:active{transform:translateY(0)}
 .landing-cta--lyrics{background:linear-gradient(135deg,#7bb8ff,#5a9eff)}
+.landing-cta--kanji{background:linear-gradient(135deg,#a779ff,#7654d8)}
+.landing-menu{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.landing--centered{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh}
+.kanji-quiz{display:flex;flex-direction:column;gap:14px}
+.kanji-card{background:linear-gradient(145deg,#fff7fb,#fff);border:1px solid #ffe0ed;border-radius:18px;padding:28px 20px;text-align:center;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.kanji-year{font-size:28px;font-weight:800;color:var(--accent)}
+.kanji-hidden{border:2px dashed #ffb3d1;background:#fff;color:var(--accent);border-radius:14px;padding:18px 30px;font-size:16px;cursor:pointer}
+.kanji-character{font-family:serif;font-size:110px;line-height:1;color:#222}
+.kanji-meaning{font-size:18px;font-weight:700;color:#555}
+.kanji-hint{margin:0;color:#888;font-size:13px}
+.kanji-official-image{display:block;max-width:100%;max-height:260px;object-fit:contain;border-radius:12px;margin-top:8px}
+.kanji-bonus{width:100%;margin-top:10px;padding:14px;border-radius:12px;background:#f5f0ff;color:#555;font-size:13px;line-height:1.6}
+.kanji-bonus-answer{font-size:24px;font-weight:800;color:#7654d8;margin:3px 0}
+.kanji-bonus p{margin:0 0 4px}
+.kanji-bonus small{color:#888}
+.rain-bonus-question{margin-top:12px;padding-top:12px;border-top:1px solid #e5dcff}
+.rain-options{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.rain-options button{border:1px solid #d4c5ff;background:#fff;color:#7654d8;border-radius:8px;padding:7px 4px;cursor:pointer;font-family:inherit}
+.rain-options button:hover{background:#eee8ff}
+.rain-answer{margin-top:8px;color:#7654d8;font-size:18px;font-weight:800}
+.rainfall-table{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;text-align:left}
+.rainfall-table div{display:flex;justify-content:space-between;background:#fff;border-radius:6px;padding:5px 8px;font-size:12px}
+@media (max-width:520px){.rain-options{grid-template-columns:repeat(2,1fr)}.rainfall-table{grid-template-columns:repeat(2,1fr)}}
 .home-back-button{display:inline-block;margin-top:8px;padding:5px 14px;font-size:12px;background:#555;color:#fff;border:none;border-radius:6px;cursor:pointer;font-family:inherit;transition:background .15s}
 .home-back-button:hover{background:#333}
